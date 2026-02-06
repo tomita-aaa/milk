@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赤ちゃんの１日のミルク量を計算</title>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f9fafb;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background: black;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .result {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: gray;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🍼 赤ちゃんの１日のミルク量を計算</h1>
+
+  <label>現在の赤ちゃんの体重（kg）</label>
+  <input id="weight" type="number" step="0.1" placeholder="例：5.2">
+
+  <label>1日の授乳回数（回）</label>
+  <input id="feeds" type="number" placeholder="例：6">
+
+  <button onclick="calcMilk()">計算する</button>
+
+  <div class="result" id="result" style="display:none;"></div>
+
+  <p class="note">
+    ※この計算は一般的な目安です。赤ちゃんの発育や医師・助産師の指導に従って調整してください。
+  </p>
+
+  <script>
+    function calcMilk() {
+      let w = parseFloat(document.getElementById("weight").value);
+      let f = parseInt(document.getElementById("feeds").value);
+
+      if (!w || !f || w <= 0 || f <= 0) {
+        alert("体重と授乳回数を正しく入力してください");
+        return;
+      }
+
+      // 目安係数
+      let min = w * 120;
+      let avg = w * 150;
+      let max = w * 180;
+
+      // 1回あたり
+      let minPer = min / f;
+      let avgPer = avg / f;
+      let maxPer = max / f;
+
+      let html = `
+        <h2>📊 計算結果</h2>
+        <p><b>1日の目安ミルク量</b></p>
+        <ul>
+          <li>最低：${min.toFixed(0)} ml</li>
+          <li>平均：${avg.toFixed(0)} ml</li>
+          <li>最大：${max.toFixed(0)} ml</li>
+        </ul>
+
+        <p><b>1回あたりの目安（${f}回の場合）</b></p>
+        <ul>
+          <li>最低：${minPer.toFixed(0)} ml</li>
+          <li>平均：${avgPer.toFixed(0)} ml</li>
+          <li>最大：${maxPer.toFixed(0)} ml</li>
+        </ul>
+      `;
+
+      let box = document.getElementById("result");
+      box.style.display = "block";
+      box.innerHTML = html;
+    }
+  </script>
+
+</body>
+</html>
